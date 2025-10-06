@@ -1,0 +1,193 @@
+{% extends "plantilla.html" %}
+{% block body %}
+<!-- COMO FUNCIONA -->
+<section class="py-5 text-center bg-white">
+  <div class="container">
+    <h2 class="fw-bold mb-5 display-6 text-uppercase">Cómo funciona Minecraft</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/game-characters/MC-About_Key-Art_Gather_Resources_600x800.png" alt="Reunir recursos" class="img-fluid mb-3">
+        <h5>Reunir recursos</h5>
+        <p>Empieza talando un árbol, fabricando herramientas y buscando minerales preciosos.</p>
+      </div>
+      <div class="col-md-4">
+        <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/game-characters/MC-About_Key-Art_Survive_the_Night_600x800.png" alt="Sobrevivir a la noche" class="img-fluid mb-3">
+        <h5>Sobrevivir a la noche</h5>
+        <p>Defiéndete de criaturas hostiles construyendo refugios y usando tus habilidades.</p>
+      </div>
+      <div class="col-md-4">
+        <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/game-characters/MC-About_Key-Art_Build_Amazing_Things_600x800.png" alt="Crear objetos fantásticos" class="img-fluid mb-3">
+        <h5>Crear objetos fantásticos</h5>
+        <p>Construye estructuras y herramientas únicas para sobrevivir y explorar el mundo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CARRUSEL CON TEXTO SUPERPUESTO -->
+<section class="bg-dark text-white py-5">
+  <div class="container-fluid px-0">
+    <h2 class="text-center mb-5 text-uppercase fw-bold">Explora los modos de juego</h2>
+
+    <div id="carouselMinecraft" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+      <div class="carousel-inner">
+
+        <!-- SLIDE 1 -->
+        <div class="carousel-item active position-relative">
+          <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/OV_PMP_GameModeCarousel_Art_Slide1_Desktop1.png" 
+               class="d-block w-100" alt="Modo Creativo">
+          
+          <!-- TEXTO SOBRE LA IMAGEN -->
+          <div class="carousel-caption text-start d-flex flex-column justify-content-center align-items-start h-100 ps-5" 
+               style="background: rgba(0, 0, 0, 0.4); position: absolute; top: 0; left: 0; width: 50%;">
+            <h1 class="fw-bold text-uppercase" style="font-family: 'Minecraft', sans-serif; font-size: 2.8rem;">
+              Modo Creativo
+            </h1>
+            <p class="lead">
+              Da rienda suelta a tu imaginación con recursos ilimitados.<br>
+              Construye, explora y experimenta sin límites.
+            </p>
+          </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="carousel-item position-relative">
+          <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/OV_PMP_GameModeCarousel_Art_Slide3_Desktop1.png" 
+               class="d-block w-100" alt="Modo Supervivencia">
+          
+          <div class="carousel-caption text-start d-flex flex-column justify-content-center align-items-start h-100 ps-5" 
+               style="background: rgba(0, 0, 0, 0.4); position: absolute; top: 0; left: 0; width: 50%;">
+            <h1 class="fw-bold text-uppercase" style="font-family: 'Minecraft', sans-serif; font-size: 2.8rem;">
+              Modo Supervivencia
+            </h1>
+            <p class="lead">
+              Enfrenta criaturas hostiles y sobrevive la noche.<br>
+              Cada bloque cuenta para mantenerte con vida.
+            </p>
+          </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="carousel-item position-relative">
+          <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/OV_PMP_GameModeCarousel_Art_Slide2_Desktop1.png" 
+               class="d-block w-100" alt="Jugar con Amigos">
+          
+          <div class="carousel-caption text-start d-flex flex-column justify-content-center align-items-start h-100 ps-5" 
+               style="background: rgba(0, 0, 0, 0.4); position: absolute; top: 0; left: 0; width: 50%;">
+            <h1 class="fw-bold text-uppercase" style="font-family: 'Minecraft', sans-serif; font-size: 2.8rem;">
+              Jugar con Amigos
+            </h1>
+            <p class="lead">
+              Únete con tus amigos en mundos compartidos.<br>
+              Coopera o compite en tu propio servidor.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CONTROLES -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselMinecraft" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselMinecraft" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN: JUGAR CON AMIGOS -->
+<section class="py-5 bg-light text-center">
+  <div class="container">
+    <h2 class="fw-bold text-uppercase mb-3" style="font-family: 'Minecraft', sans-serif;">Jugar con amigos</h2>
+    <p class="text-muted mb-5" style="max-width: 700px; margin: auto;">
+      Sobrevive y construye con tus amigos en este juego multiplataforma. 
+      Únete a las animadas comunidades o crea tu propio servidor privado con Realms.
+    </p>
+
+    <div class="row g-4 justify-content-center">
+      <!-- EN LÍNEA -->
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-3 h-100">
+          <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/Play_With_Friends_Online_672x360.png" 
+               class="card-img-top rounded-top" alt="Modo En línea">
+          <div class="card-body text-start">
+            <h5 class="fw-bold text-uppercase text-brown">En línea</h5>
+            <p>Conéctate y diviértete con jugadores de todo el mundo, estén donde estén.</p>
+            <p class="small text-muted">Más de 1 millón de jugadores</p>
+            <hr>
+            <p><strong>Mundos:</strong> Juega en un mundo personalizado con otros jugadores.</p>
+            <p><strong>Servidores:</strong> Descubre servidores llenos de actividades y miles de jugadores.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- REALMS -->
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-3 h-100">
+          <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/Play_With_Friends_Realms_672x360.png" 
+               class="card-img-top rounded-top" alt="Realms">
+          <div class="card-body text-start">
+            <h5 class="fw-bold text-uppercase text-purple">Realms</h5>
+            <p>Juega en tu propio servidor personal, accesible en línea o localmente.</p>
+            <p class="small text-muted">Hasta 11 jugadores</p>
+            <hr>
+            <p><strong>Realms Plus:</strong> Acceso instantáneo a un catálogo de contenido que se actualiza cada mes.</p>
+            <p><strong>Java Plus:</strong> Crea y administra tu propio servidor con hasta 10 amigos.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- COOPERATIVO -->
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-3 h-100">
+          <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/Play_With_Friends_Local_672x360.png" 
+               class="card-img-top rounded-top" alt="Cooperativo">
+          <div class="card-body text-start">
+            <h5 class="fw-bold text-uppercase text-blue">Cooperativo</h5>
+            <p>Juega en modo cooperativo local con amigos y familiares en tus dispositivos.</p>
+            <p class="small text-muted">Más de 4 jugadores</p>
+            <hr>
+            <p><strong>Mundos:</strong> Personaliza tu experiencia y juega con tus amigos en LAN.</p>
+            <p><strong>Servidores:</strong> Conecta varios dispositivos y comparte aventuras.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- SECCIÓN: CONSIGUE LOS 3 JUEGOS DE MINECRAFT -->
+<section class="bg-black text-white py-5">
+  <div class="container">
+    <div class="row align-items-center justify-content-center g-4">
+      
+      <!-- IMAGEN ÚNICA -->
+      <div class="col-md-7 d-flex justify-content-center">
+        <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/PDP-Hero_Triple-Bundle_16x9.jpg" 
+             class="img-fluid rounded shadow" 
+             alt="Tres juegos de Minecraft" 
+             style="max-width: 100%; height: auto;">
+      </div>
+
+      <!-- TEXTO -->
+      <div class="col-md-5 text-center text-md-start">
+        <h2 class="fw-bold text-uppercase" style="font-family: 'Minecraft', sans-serif;">
+          Consigue los 3 juegos de Minecraft
+        </h2>
+        <p class="mt-3 mb-4">
+          Entra en un universo de bloques, creatividad y emoción con tres juegos de Minecraft en un solo paquete.
+          Incluye <strong>Java y Bedrock Edition</strong>, <strong>Dungeons</strong> y <strong>Legends</strong>.
+        </p>
+        <a href="#" class="btn btn-success btn-lg text-uppercase fw-bold px-4">
+          Consigue el Triple Saco →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

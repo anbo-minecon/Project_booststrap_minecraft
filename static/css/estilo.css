@@ -1,0 +1,59 @@
+/* Fuente estilo Minecraft (opcional) - añadir <link> en head:
+<link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+*/
+/* Soporte */
+#soporte .card { border-radius:10px; transition: transform .18s, box-shadow .18s; }
+#soporte .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,.6); }
+
+/* Creadores */
+#creadores .card { border-radius:12px; transition: transform .18s; }
+#creadores .card:hover { transform: translateY(-6px); }
+#creadores .rounded-circle { object-fit:cover; }
+
+/* Botón amarillo estilo Marketplace */
+.btn-warning { background:#ffd84d; border:none; color:#111; font-weight:700; }
+.btn-warning:hover { background:#ffdf78; transform:scale(1.03); }
+
+/* Modal fondo oscuro */
+.modal-content.bg-dark { background: linear-gradient(180deg,#0b0b0b,#0f1112); }
+
+/* Small tweaks */
+a { color: #ffd84d; }
+a.btn-outline-light { border-color: rgba(255,255,255,.12); color:#fff; }
+
+
+/* Font pixel (opcional) */
+@import url('https://fonts.cdnfonts.com/css/minecraft-4');
+
+h2[style*="Minecraft"]{ font-family: 'Minecraft', sans-serif; }
+
+/* Estética oscura y líneas */
+#plataformas { background: #080808; }
+#plataformas .nav-tabs .nav-link { background: transparent; color: #ddd; border: 1px solid rgba(255,255,255,.04); }
+#plataformas .nav-tabs .nav-link.active { background: rgba(255,255,255,.02); color: #fff; border-bottom-color: transparent; }
+
+#descubre { background:#000; }
+#carousel-descubre img { display:block; object-fit:cover; }
+
+/* botones flechas */
+#carousel-descubre .btn-outline-light { background: rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,.08); color:#fff; }
+#carousel-descubre .btn-outline-light:hover { background: rgba(255,255,255,0.06); transform:translateY(-2px); transition: .15s; }
+
+
+/* Hero / Inicio */
+.btn-hero {
+  background: linear-gradient(#ffe6a8, #ffd06a);
+  color: #0c0c0c;
+  border: 3px solid #bb5f00;
+  box-shadow: 0 6px 0 #9a4900;
+}
+.btn-hero:hover { transform: translateY(-3px); }
+
+/* Listas y code */
+#inicio code { background: rgba(255,255,255,0.03); padding: 2px 6px; border-radius:4px; color:#ffd54d; }
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  #inicio .display-4 { font-size: 2rem; }
+  .btn-hero { width:100%; }
+}

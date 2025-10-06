@@ -1,0 +1,37 @@
+{% extends "plantilla.html" %}
+{% block body %}
+<!-- SECCIÓN: MINECRAFT MARKETPLACE -->
+<section class="position-relative text-center text-white" style="background-color: #000;">
+  <!-- Imagen de fondo -->
+  <div class="position-relative" style="background: linear-gradient(180deg, #000 0%, #1a1a1a 100%);">
+    <img src="https://www.minecraft.net/content/dam/minecraftnet/franchise/component-library/marketplaceHeroA/MarketplaceLogo.png" 
+         alt="Minecraft Marketplace" 
+         class="img-fluid w-100" 
+         style="object-fit: cover; max-height: 400px;">
+    
+    <!-- Contenido encima de la imagen -->
+    <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
+      
+    </div>
+  </div>
+
+  <!-- Línea amarilla separadora -->
+  <div style="height: 10px; background: linear-gradient(90deg, #f5c400, #ffd84d, #f5c400);"></div>
+</section>
+
+<!-- SECCIÓN: AVISO IMPORTANTE -->
+<section class="bg-dark text-white text-center py-5">
+  <div class="container">
+    <h2 class="fw-bold text-uppercase mb-3" style="font-family: 'Minecraft', sans-serif; color: #ffd54a;">
+      Aviso importante
+    </h2>
+    <p class="lead mb-4" style="max-width: 800px; margin: auto; color: #ccc;">
+      Este sitio web no permite la compra ni descarga directa de contenido de Minecraft.  
+      Para adquirir juegos, complementos o paquetes oficiales, visita la página oficial de Minecraft.
+    </p>
+    <a href="https://www.minecraft.net/es-es/marketplace" target="_blank" class="btn btn-warning btn-lg text-uppercase fw-bold px-5 py-3 shadow">
+      Ir a Minecraft.net →
+    </a>
+  </div>
+</section>
+{% endblock %}

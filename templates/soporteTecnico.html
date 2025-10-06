@@ -1,0 +1,245 @@
+
+{% extends "plantilla.html" %}
+{% block body %}
+
+<!-- ============================
+     SOPORTE TÉCNICO - Estilo Minecraft
+     ============================ -->
+<section id="soporte" class="py-5" style="background:#0b0b0b; color:#eee;">
+  <div class="container">
+
+    <!-- Banner -->
+    <div class="position-relative mb-4">
+      <img src="https://png.pngtree.com/thumb_back/fh260/background/20230519/pngtree-minecraft-creeper-image_2579301.jpg" class="img-fluid w-100 rounded" style="object-fit:cover; max-height:260px;" alt="Marketplace">
+      <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
+        <h2 class="fw-bold text-uppercase mb-2" style="font-family:'Minecraft', sans-serif; color:#ffd84d; text-shadow:0 2px 0 rgba(0,0,0,.6);">
+          Soporte técnico
+        </h2>
+        <p class="mb-0" style="color:#e8e8e8; text-shadow:0 1px 0 rgba(0,0,0,.5);">
+          Guías, soluciones rápidas y ayuda de la comunidad para instalar packs, shaders y resolver errores.
+        </p>
+      </div>
+    </div>
+
+    <!-- Cards de accesos rápidos -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 p-3" style="background:linear-gradient(180deg,#0f0f0f,#121212);">
+          <div class="d-flex gap-3">
+            <!-- SVG guía -->
+            <div class="flex-shrink-0">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M4 4h12v16H4z" fill="#ffd54a"/></svg>
+            </div>
+            <div class="flex-grow-1">
+              <h5 class="mb-1 fw-bold text-white">Guías paso a paso</h5>
+              <p class="small text-white mb-2">Instalación de shaders, packs y compatibilidad según versión.</p>
+              <a href="#guia" class="btn btn-sm btn-outline-light">Ver guías</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 p-3" style="background:linear-gradient(180deg,#0f0f0f,#121212);">
+          <div class="d-flex gap-3">
+            <!-- SVG debug -->
+            <div class="flex-shrink-0">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M12 2l4 7H8l4-7z" fill="#8ad4ff"/></svg>
+            </div>
+            <div class="flex-grow-1">
+              <h5 class="mb-1 fw-bold text-white">Solución de errores</h5>
+              <p class="small text-white mb-2">Errores comunes (crashes, pantallas negras, incompatibilidades).</p>
+              <a href="#" class="btn btn-sm btn-outline-light" data-bs-toggle="modal" data-bs-target="#modalReport">Reportar un error</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 p-3" style="background:linear-gradient(180deg,#0f0f0f,#121212);">
+          <div class="d-flex gap-3">
+            <!-- SVG comunidad -->
+            <div class="flex-shrink-0">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M12 2a5 5 0 100 10 5 5 0 000-10z" fill="#bff59b"/></svg>
+            </div>
+            <div class="flex-grow-1">
+              <h5 class="mb-1 fw-bold text-white">Comunidad & Discord</h5>
+              <p class="small text-white mb-2">Enlace a servidores y canales de ayuda con usuarios y creadores.</p>
+              <a href="#" class="btn btn-sm btn-outline-light">Unirme al Discord</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Accordion + Recursos -->
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <h5 class="text-uppercase text-white small mb-3">Preguntas frecuentes</h5>
+        <div class="accordion accordion-flush" id="faqAccordion">
+          <div class="accordion-item" style="background:transparent; border:none;">
+            <h2 class="accordion-header" id="faq1">
+              <button class="accordion-button collapsed bg-dark text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                ¿Cómo instalo un shaderpack?
+              </button>
+            </h2>
+            <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-white bg-dark">
+                Revisa nuestra guía paso a paso: descarga el shader, instala Fabric o OptiFine según versión, y coloca el archivo en la carpeta <code>.minecraft/shaderpacks</code>.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" style="background:transparent; border:none;">
+            <h2 class="accordion-header" id="faq2">
+              <button class="accordion-button collapsed bg-dark text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                Pantalla negra al usar shaders — ¿qué hago?
+              </button>
+            </h2>
+            <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-white bg-dark">
+                Intenta reducir la calidad, actualiza drivers de la GPU, y prueba el shader con la versión recomendada del juego. Si persiste, envía un reporte con tu <em>log</em>.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" style="background:transparent; border:none;">
+            <h2 class="accordion-header" id="faq3">
+              <button class="accordion-button collapsed bg-dark text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                ¿Los packs son compatibles con Bedrock y Java?
+              </button>
+            </h2>
+            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-white bg-dark">
+                La mayoría de packs son para Java. Si el autor publica versión Bedrock se aclarará en la descripción. Revisa los requisitos en la ficha del pack.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recursos rápidos + botón contacto -->
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm p-3" style="background:linear-gradient(180deg,#0f0f0f,#121212);">
+          <h6 class="text-uppercase text-white small">Recursos rápidos</h6>
+          <ul class="list-unstyled">
+            <li class="py-2"><a href="#" class="text-decoration-none text-white">Guía de instalación (video)</a></li>
+            <li class="py-2"><a href="#" class="text-decoration-none text-white">Compatibilidad de versiones</a></li>
+            <li class="py-2"><a href="#" class="text-decoration-none text-white">Logs y cómo adjuntarlos</a></li>
+          </ul>
+
+          <div class="mt-4 text-center">
+            <button class="btn btn-lg btn-warning text-dark fw-bold" data-bs-toggle="modal" data-bs-target="#modalContacto">
+              ENVIAR SOLICITUD DE SOPORTE
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Modal: Contacto / Reporte -->
+<div class="modal fade" id="modalContacto" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header">
+        <h5 class="modal-title">Enviar solicitud de soporte</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <form action="" method="post">  <!-- o la ruta que maneje tu formulario -->
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input name="nombre" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Correo</label>
+            <input name="correo" type="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Tipo de problema</label>
+            <select name="tipo" class="form-select">
+              <option>Instalación</option>
+              <option>Shaders / Gráficos</option>
+              <option>Compatibilidad</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Descripción (incluye versión de Minecraft y logs si puedes)</label>
+            <textarea name="descripcion" class="form-control" rows="4" required></textarea>
+          </div>
+          <div class="form-text text-white">Adjunta logs al enviar correo si es necesario.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">Enviar solicitud</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============================
+     CREADORES - 3 perfiles (cada uno con modal)
+     ============================ -->
+<section id="creadores" class="py-5" style="background:#071017; color:#fff;">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-3" style="font-family:'Minecraft', sans-serif; color:#ffd84d;">Creadores</h2>
+    <p class="text-center text-white mb-4" style="max-width:900px; margin:auto;">El equipo detrás de este sitio. Haz clic en "Ver perfil" para más detalles.</p>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Creador 1 -->
+      <div class="col-sm-6 col-md-4">
+        <div class="card border-0 shadow-sm text-center p-3 h-100" style="background:linear-gradient(180deg,#071017,#0b1620);">
+          <img src="{{ url_for('static', filename='img/creadores/creador1.png') }}" class="rounded-circle mx-auto d-block" style="width:130px; height:130px; object-fit:cover; border:4px solid #ffd84d;">
+          <div class="card-body">
+            <h5 class="flex-wrap mb-0 text-white" style="font-family: 'minecraft';">Anbo-minecon</h5>
+            <small class="text-white">Frontend • UI/UX</small>
+            <p class="mt-2 small text-white">Maquetación, diseño y animaciones. Encargado del visual y la experiencia.</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="#" class="btn btn-sm btn-outline-light" data-bs-toggle="modal" data-bs-target="#perfil1">Ver perfil</a>
+              <a href="mailto:anbo-minecon@tusitio.com" class="btn btn-sm btn-success">Contactar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creador 2 -->
+      <div class="col-sm-6 col-md-4">
+        <div class="card border-0 shadow-sm text-center p-3 h-100" style="background:linear-gradient(180deg,#071017,#0b1620);">
+          <img src="{{ url_for('static', filename='img/creadores/creador2.png') }}" class="rounded-circle mx-auto d-block" style="width:130px; height:130px; object-fit:cover; border:4px solid #8ad4ff;">
+          <div class="card-body">
+            <h5 class="flex-wrap mb-0 text-white" style="font-family: 'minecraft';">El novio de la loca</h5>
+            <small class="text-white">Racista • Mazoquizta</small>
+            <p class="mt-2 small text-white">Rutas, base de datos y lógica del servidor.</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="#" class="btn btn-sm btn-outline-light" data-bs-toggle="modal" data-bs-target="#perfil2">Ver perfil</a>
+              <a href="racista@tusitio.com" class="btn btn-sm btn-success">Contactar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creador 3 -->
+      <div class="col-sm-6 col-md-4">
+        <div class="card border-0 shadow-sm text-center p-3 h-100" style="background:linear-gradient(180deg,#071017,#0b1620);">
+          <img src="{{ url_for('static', filename='img/creadores/creador3.jpg') }}" class="rounded-circle mx-auto d-block" style="width:130px; height:130px; object-fit:cover; border:4px solid #bff59b;">
+          <div class="card-body">
+            <h5 class="flex-wrap mb-0 text-white" style="font-family: 'minecraft';">El negro</h5>
+            <small class="text-white">Contenido • Comunidad</small>
+            <p class="mt-2 small text-white">Curación de packs, tutoriales y gestión de la comunidad.</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="#" class="btn btn-sm btn-outline-light" data-bs-toggle="modal" data-bs-target="#perfil3">Ver perfil</a>
+              <a href="elIndu@tusitio.com" class="btn btn-sm btn-success">Contactar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

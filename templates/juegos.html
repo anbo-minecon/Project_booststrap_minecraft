@@ -1,0 +1,241 @@
+{% extends "plantilla.html" %}
+{% block body %}
+
+<!-- HERO PRINCIPAL: CREA. EXPLORA. SOBREVIVE. -->
+<section id="hero-main" class="position-relative text-center text-white d-flex align-items-center" style="min-height:520px;">
+  <!-- Fondo (imagen) -->
+  <div class="position-absolute top-0 start-0 w-100 h-100 fondo-mine" style="background-image: url('https://www.cambiadeso.es/wp-content/uploads/2013/03/1283223082465.jpg'); background-size: cover; background-position: center; filter: brightness(.45); z-index:0;"></div>
+  </div>
+
+  <!-- partículas (opcional, puro CSS) -->
+  <div class="position-absolute top-0 start-0 w-100 h-100" style="pointer-events:none; z-index:1;">
+    <div class="hero-stars"></div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="container position-relative">
+    <h1 class="display-1 fw-bold mb-4 hero-title" style="font-family:'Minecraft', sans-serif; letter-spacing:2px;">
+      CREA. EXPLORA. SOBREVIVE.
+    </h1>
+
+    <div class="mb-4">
+      <a href="#descubre" class="btn btn-hero btn-lg text-white fw-bold px-5 py-3">
+        Excava a más profundidad ➤
+      </a>
+    </div>
+
+    <p class="text-white small" style="max-width:800px; margin:auto;">
+      Descubre mundos infinitos, construye, comparte y vive aventuras. 
+      Usa los recursos en este sitio para mejorar tu experiencia con packs, shaders y guías.
+    </p>
+  </div>
+</section>
+
+
+
+<!-- =========================
+  PLATAFORMAS + CARACTERÍSTICAS
+   ========================= -->
+<section id="plataformas" class="py-5 bg-dark text-white">
+  <div class="container">
+
+    <h2 class="text-uppercase fw-bold mb-4" style="font-family:'Minecraft', sans-serif; letter-spacing:1px;">
+      Plataformas con Minecraft + Funcionalidades del juego
+    </h2>
+
+    <!-- Nav tabs -->
+    <ul class="nav nav-tabs mb-4" id="platTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="plat-tab" data-bs-toggle="tab" data-bs-target="#plat" type="button" role="tab">Plataformas</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="carac-tab" data-bs-toggle="tab" data-bs-target="#carac" type="button" role="tab">Características</button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- PLATAFORMAS -->
+      <div class="tab-pane fade show active" id="plat" role="tabpanel">
+        <div class="row gy-3">
+          <!-- item -->
+          <div class="col-md-4">
+            <div class="d-flex align-items-center p-3" style="border-bottom:1px solid rgba(255,255,255,.06);">
+              <!-- SVG Desktop -->
+              <div class="me-3 d-flex align-items-center justify-content-center" style="width:48px;height:48px;">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="4" width="20" height="12" rx="1.5" fill="#fff" fill-opacity="0.06"/>
+                  <rect x="7" y="17" width="10" height="2" rx="0.5" fill="#fff" fill-opacity="0.06"/>
+                </svg>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div><strong>Windows / Mac / Linux</strong></div>
+                  <a href="#" class="btn btn-sm btn-outline-light">Comprar ahora</a>
+                </div>
+                <small class="text-muted">Cambio entre Java y Bedrock según versión.</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Xbox -->
+          <div class="col-md-4">
+            <div class="d-flex align-items-center p-3" style="border-bottom:1px solid rgba(255,255,255,.06);">
+              <!-- SVG Xbox -->
+              <div class="me-3" style="width:48px;height:48px;">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#fff" fill-opacity="0.04"/><path d="M7 9c2 1 3 1 5 1s3 0 5-1" stroke="#fff" stroke-opacity="0.6" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <strong>Xbox</strong><br><small class="text-muted">Versión consola</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- PlayStation -->
+          <div class="col-md-4">
+            <div class="d-flex align-items-center p-3" style="border-bottom:1px solid rgba(255,255,255,.06);">
+              <!-- SVG Playstation -->
+              <div class="me-3" style="width:48px;height:48px;">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" fill="#fff" fill-opacity="0.04"/><path d="M8 7c3 0 5-1 7-1" stroke="#fff" stroke-opacity="0.6"/></svg>
+              </div>
+              <div>
+                <strong>PlayStation</strong><br><small class="text-muted">Consola Sony</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nintendo -->
+          <div class="col-md-4">
+            <div class="d-flex align-items-center p-3" style="border-bottom:1px solid rgba(255,255,255,.06);">
+              <div class="me-3" style="width:48px;height:48px;">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" fill="#fff" fill-opacity="0.03"/><circle cx="9" cy="12" r="1.6" fill="#fff" fill-opacity="0.06"/><circle cx="15" cy="12" r="1.6" fill="#fff" fill-opacity="0.06"/></svg>
+              </div>
+              <div>
+                <strong>Nintendo</strong><br><small class="text-muted">Switch</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Amazon Fire -->
+          <div class="col-md-4">
+            <div class="d-flex align-items-center p-3" style="border-bottom:1px solid rgba(255,255,255,.06);">
+              <div class="me-3" style="width:48px;height:48px;">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="12" rx="1.5" fill="#fff" fill-opacity="0.03"/><path d="M7 18h10" stroke="#fff" stroke-opacity="0.06"/></svg>
+              </div>
+              <div>
+                <strong>Fire / Amazon</strong><br><small class="text-muted">Tablets Fire</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Android -->
+          <div class="col-md-4">
+            <div class="d-flex align-items-center p-3" style="border-bottom:1px solid rgba(255,255,255,.06);">
+              <div class="me-3" style="width:48px;height:48px;">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect x="6" y="3" width="12" height="18" rx="2" fill="#fff" fill-opacity="0.03"/><circle cx="9" cy="8" r="0.8" fill="#fff" fill-opacity="0.06"/></svg>
+              </div>
+              <div>
+                <strong>Android</strong><br><small class="text-muted">Móviles y tablets</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chromebook -->
+          <div class="col-md-4">
+            <div class="d-flex align-items-center p-3" style="border-bottom:1px solid rgba(255,255,255,.06);">
+              <div class="me-3" style="width:48px;height:48px;">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="1.5" fill="#fff" fill-opacity="0.02"/><path d="M4 18h16" stroke="#fff" stroke-opacity="0.05"/></svg>
+              </div>
+              <div>
+                <strong>Chromebook</strong><br><small class="text-muted">Portátiles ligeros</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- iOS -->
+          <div class="col-md-4">
+            <div class="d-flex align-items-center p-3">
+              <div class="me-3" style="width:48px;height:48px;">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2" fill="#fff" fill-opacity="0.03"/><path d="M12 20v1" stroke="#fff" stroke-opacity="0.05"/></svg>
+              </div>
+              <div>
+                <strong>iOS</strong><br><small class="text-muted">iPhone / iPad</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARACTERÍSTICAS -->
+      <div class="tab-pane fade" id="carac" role="tabpanel">
+        <div class="row">
+          <div class="col-md-6">
+            <ul class="list-unstyled">
+              <li class="py-2"><strong>Crear:</strong> Construye libremente con bloques y herramientas.</li>
+              <li class="py-2"><strong>Explorar:</strong> Biomas infinitos, cuevas y estructuras generadas.</li>
+              <li class="py-2"><strong>Sobrevivir:</strong> Recursos, mobs y mecánicas de supervivencia.</li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-unstyled">
+              <li class="py-2"><strong>Multijugador:</strong> Realms, servidores y partidas LAN.</li>
+              <li class="py-2"><strong>Marketplace:</strong> Contenido oficial y de creadores.</li>
+              <li class="py-2"><strong>Modding:</strong> Packs, shaders y herramientas de la comunidad.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+  DESCUBRE EL MUNDO (imagen grande + flechas)
+   ========================= -->
+<section id="descubre" class="py-5 bg-black text-white">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-3" style="font-family:'Minecraft', sans-serif; letter-spacing:1px;">Descubre el mundo de Minecraft</h2>
+    <p class="text-center text-white mb-4" style="max-width:900px; margin:auto;">
+      Crea, explora y sobrevive en mundos generados. Cada partida es una nueva aventura.
+    </p>
+
+    <div class="mx-auto" style="max-width:1000px;">
+      <div class="position-relative overflow-hidden rounded" id="carousel-descubre"
+           data-images="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/EXPLORE_PDPScreenshotRefresh2024_multipleBiomes_01.png,https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/EXPERIENCE_MORE_MinecraftEDU_PrivacyProdigy_darkWeb.png,https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/PLAYTOGETHERPDPScreenshotRefresh2024_exitingPortal_01.png">
+        <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/EXPLORE_PDPScreenshotRefresh2024_multipleBiomes_01.png" class="img-fluid w-100" id="descubre-main" alt="Descubre Minecraft" style="height:auto;">
+        <!-- caption debajo -->
+        <div class="mt-2 text-white small">Construye extensos asentamientos o una sencilla choza de tierra. ¡El mundo está en tus manos!</div>
+
+        <!-- Flechas -->
+        <button class="btn btn-outline-light position-absolute" id="prev-desc" style="left:12px; bottom:12px; border-radius:50%; width:44px; height:44px;">
+          &larr;
+        </button>
+        <button class="btn btn-outline-light position-absolute" id="next-desc" style="right:12px; bottom:12px; border-radius:50%; width:44px; height:44px;">
+          &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  // carousel simple para la sección "descubre"
+  const container = document.getElementById('carousel-descubre');
+  if(container){
+    const imgEl = document.getElementById('descubre-main');
+    const data = container.dataset.images?.split(',') || [];
+    let idx = 0;
+    const prev = document.getElementById('prev-desc');
+    const next = document.getElementById('next-desc');
+
+    function show(i){
+      idx = (i + data.length) % data.length;
+      imgEl.src = data[idx];
+    }
+    if(prev) prev.addEventListener('click', ()=> show(idx-1));
+    if(next) next.addEventListener('click', ()=> show(idx+1));
+  }
+});
+</script>
+
+{% endblock %}

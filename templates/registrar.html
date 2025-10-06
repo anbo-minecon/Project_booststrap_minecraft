@@ -1,0 +1,70 @@
+{% extends "plantilla.html" %}
+{% block body %}
+
+<section id="crear-cuenta" class="py-5 bg-dark text-white">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+        <div class="card bg-black bg-opacity-50 border-0 shadow-lg p-4">
+          <h2 class="text-center fw-bold mb-4" style="font-family:'Minecraft',sans-serif; color:#ffd84d;">
+            Crear Cuenta
+          </h2>
+
+          <form action="{{ url_for('registrar') }}" method="POST" novalidate>
+            <!-- Nombre -->
+            <div class="mb-3">
+              <label for="nombre" class="form-label text-white">Nombre de usuario</label>
+              <input type="text" class="form-control bg-dark text-white border-secondary" 
+                     id="nombre" name="nombre" placeholder="Ej. MineroPro" required>
+            </div>
+
+            <!-- Correo -->
+            <div class="mb-3">
+              <label for="correo" class="form-label text-white">Correo electrónico</label>
+              <input type="email" class="form-control bg-dark text-white border-secondary"
+                     id="correo" name="correo" placeholder="tucorreo@ejemplo.com" required>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="mb-3">
+              <label for="password" class="form-label text-white">Contraseña</label>
+              <input type="password" class="form-control bg-dark text-white border-secondary"
+                     id="password" name="password" placeholder="••••••••" minlength="6" required>
+            </div>
+
+            <!-- Confirmar contraseña -->
+            <div class="mb-3">
+              <label for="confirmar" class="form-label text-white">Confirmar contraseña</label>
+              <input type="password" class="form-control bg-dark text-white border-secondary"
+                     id="confirmar" name="confirmar" placeholder="Repite tu contraseña" minlength="6" required>
+            </div>
+
+            <!-- Checkbox -->
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" value="" id="terminos" required>
+              <label class="form-check-label small text-muted text-white" for="terminos">
+                Acepto los <a href="#" class="text-white text-decoration-none">términos y condiciones</a>.
+              </label>
+            </div>
+
+            <!-- Botón -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-warning fw-bold text-white py-2">
+                Crear cuenta
+              </button>
+            </div>
+          </form>
+
+          <hr class="border-secondary my-4">
+
+          <p class="text-center small text-white mb-0">
+            ¿Ya tienes una cuenta?
+            <a href="{{ url_for('home') }}" class="text-white text-decoration-none fw-bold">Inicia sesión aquí</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
