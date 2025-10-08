@@ -10,6 +10,14 @@
             Crear Cuenta
           </h2>
 
+          <!-- Imagen circular centrada -->
+          <div class="text-center mb-4">
+            <img src="{{ url_for('static', filename='img/minecraft.gif') }}"
+                 alt="Imagen de registro"
+                 class="rounded-circle border border-5 border-warning shadow"
+                 style="width: 160px; height: 160px; object-fit: cover;">
+          </div>
+
           <form action="{{ url_for('registrar') }}" method="POST" novalidate>
             <!-- Nombre -->
             <div class="mb-3">
@@ -49,7 +57,7 @@
 
             <!-- Botón -->
             <div class="d-grid">
-              <button type="submit" class="btn btn-warning fw-bold text-white py-2">
+              <button type="submit" class="btn btn-warning fw-bold text-dark py-2">
                 Crear cuenta
               </button>
             </div>
@@ -59,7 +67,9 @@
 
           <p class="text-center small text-white mb-0">
             ¿Ya tienes una cuenta?
-            <a href="{{ url_for('home') }}" class="text-white text-decoration-none fw-bold">Inicia sesión aquí</a>
+            <a href="{{ url_for('home') }}" class="text-warning text-decoration-none fw-bold">
+              Inicia sesión aquí
+            </a>
           </p>
         </div>
       </div>

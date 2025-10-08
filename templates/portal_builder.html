@@ -1,0 +1,91 @@
+{% extends "plantilla.html" %}
+{% block body %}
+
+<section class="py-5 bg-dark text-white">
+  <div class="container">
+    <h1 class="mb-3" style="font-family:'Minecraft',sans-serif;">Portal Builder</h1>
+    <p class="text-muted">Crea y calcula un marco de portal: introduce ancho y alto (espacio interior).</p>
+
+    <div class="row g-4">
+      <div class="col-md-5">
+        <div class="card bg-black border-0 p-3 shadow-sm">
+          <form method="post">
+            <div class="mb-3">
+              <label class="form-label">Ancho interior (bloques)</label>
+              <input type="number" name="interior_w" class="form-control" min="1" value="{{ datos.interior_w or 2 }}" required>
+              <div class="form-text small">Ej. 2 = portal mínimo ancho interior</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Alto interior (bloques)</label>
+              <input type="number" name="interior_h" class="form-control" min="1" value="{{ datos.interior_h or 3 }}" required>
+              <div class="form-text small">Ej. 3 = portal mínimo alto interior</div>
+            </div>
+
+            <button class="btn btn-warning w-100">Calcular Marco</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-md-7">
+        {% if resultado %}
+          {% if resultado.error %}
+            <div class="alert alert-danger">{{ resultado.error }}</div>
+          {% else %}
+            <div class="card p-3 bg-black border-0 shadow-sm">
+              <h5>Resultado</h5>
+              <p class="small text-muted">{{ resultado.mensaje }}</p>
+              <p class="small">
+                Dimensiones exteriores: <strong>{{ resultado.outer_w }} × {{ resultado.outer_h }}</strong><br>
+                Interior: <strong>{{ resultado.interior_w }} × {{ resultado.interior_h }}</strong>
+                {% if resultado.es_estandar %} — <span class="badge bg-success">Estándar (2×3)</span>{% endif %}
+              </p>
+
+              <!-- pasos simples -->
+              <h6 class="mt-3">Pasos</h6>
+              <ol class="small text-muted">
+                <li>Coloca obsidiana formando un marco de {{ resultado.outer_w }}×{{ resultado.outer_h }} (perímetro).</li>
+                <li>Deja el interior vacío ({{ resultado.interior_w }}×{{ resultado.interior_h }}).</li>
+                <li>Enciende con mechero o fuego en el interior para activar el portal.</li>
+              </ol>
+
+              <!-- Grid visual -->
+              <div class="mt-3">
+                <div class="portal-grid" style="display:inline-block; background:#111; padding:10px; border-radius:6px;">
+                  {% for row in resultado.grid %}
+                    <div style="display:flex; justify-content:center;">
+                      {% for cell in row %}
+                        {% if cell == 'F' %}
+                          <div class="block frame"></div>
+                        {% else %}
+                          <div class="block inner"></div>
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                  {% endfor %}
+                </div>
+                <div class="mt-2 small text-muted">Leyenda: <span class="badge bg-dark text-warning">Obsidiana (frame)</span> — hueco interior</div>
+              </div>
+
+            </div>
+          {% endif %}
+        {% else %}
+          <div class="card p-3 bg-black border-0 shadow-sm">
+            <p class="text-muted small">Introduce dimensiones y pulsa "Calcular Marco" para ver la obsidiana necesaria y el dibujo del portal.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- estilos locales rápidos -->
+<style>
+.block { width: 22px; height: 22px; margin: 2px; border-radius:3px; }
+.block.frame { background: linear-gradient(180deg,#0b0b0b,#1a1a1a); border: 2px solid #3a3a3a; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.6), 0 2px 0 rgba(0,0,0,0.4); position:relative; }
+.block.frame::after { content:''; position:absolute; inset:2px; background:#0e0e0f; border-radius:2px; box-shadow: inset 0 2px 0 rgba(255,255,255,0.02); }
+.block.inner { background: linear-gradient(180deg,#0f2b58, #08132b); border:1px solid rgba(255,255,255,0.02); }
+.portal-grid { transform: scale(1); }
+@media (max-width:576px){ .block{ width:18px; height:18px; } }
+</style>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "plantilla.html" %}
+{% block body %}
+
+<section class="py-5">
+  <div class="container">
+    <h1 class="mb-3" style="font-family:'Minecraft', sans-serif;">Simulaciones guardadas</h1>
+    <p class="text-muted">Aquí puedes ver las simulaciones que has guardado desde el Simulador de Durabilidad. Descarga o elimina entradas.</p>
+
+    {% if simulations|length == 0 %}
+      <div class="alert alert-secondary">No hay simulaciones guardadas aún. Ejecuta y guarda una simulación desde <a href="{{ url_for('durabilidad_sim') }}">/durabilidad_save</a>.</div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-dark table-striped align-middle">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Fecha</th>
+              <th>Usos</th>
+              <th>Registros</th>
+              <th>Preview</th>
+              <th class="text-end">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for sim in simulations %}
+              <tr>
+                <td>{{ loop.index0 }}</td>
+                <td>{{ sim.nombre or 'sin_nombre' }}</td>
+                <td>{{ sim.fecha or '-' }}</td>
+                <td>{{ sim.usos or '-' }}</td>
+                <td>{{ sim.registro_len or (sim.registro|length if sim.registro is defined) or 0 }}</td>
+                <td style="max-width:320px;">
+                  {% if sim.registro_sample_json %}
+                    <pre style="max-height:120px; overflow:auto; background:#0a0a0a; padding:6px; border-radius:4px; color:#ddd;">{{ sim.registro_sample_json | safe }}</pre>
+                  {% elif sim.full_registro %}
+                    <div class="small text-muted">Registro completo guardado ({{ sim.full_registro|length }} items)</div>
+                  {% else %}
+                    <div class="small text-muted">Sin preview</div>
+                  {% endif %}
+                </td>
+                <td class="text-end">
+                  <a class="btn btn-sm btn-outline-light" href="{{ url_for('simulaciones_download', idx=loop.index0) }}">Descargar</a>
+
+                  <form method="post" action="{{ url_for('simulaciones_delete', idx=loop.index0) }}" style="display:inline;" onsubmit="return confirm('¿Borrar simulación {{ sim.nombre or loop.index0 }}? Esta acción no se puede deshacer.');">
+                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{{ url_for('durabilidad_sim') }}" class="btn btn-success">Volver al simulador</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
